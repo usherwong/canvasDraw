@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手部追踪画图应用</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>手部追踪画图应用</h1>
+        <div class="controls">
+            <button id="startBtn">开始摄像头</button>
+            <button id="clearBtn">清除画布</button>
+            <button id="saveBtn">保存图片</button>
+            <button id="eraserBtn">橡皮擦</button>
+            <button id="undoBtn">撤回</button>
+            <select id="templatePicker">
+                <option value="">选择简笔画模板</option>
+                <option value="butterfly">蝴蝶</option>
+                <option value="flower">花朵</option>
+                <option value="fish">小鱼</option>
+                <option value="tree">大树</option>
+                <option value="cat">小猫</option>
+            </select>
+            <select id="colorPicker">
+                <option value="#ff0000">红色</option>
+                <option value="#00ff00">绿色</option>
+                <option value="#0000ff" selected>蓝色</option>
+                <option value="#ffff00">黄色</option>
+                <option value="#ff00ff">紫色</option>
+                <option value="#ffffff">白色</option>
+            </select>
+            <input type="range" id="brushSize" min="1" max="20" value="5">
+            <span id="sizeValue">5px</span>
+        </div>
+        <div class="canvas-container">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="drawingCanvas"></canvas>
+        </div>
+        <div class="instructions">
+            <h3>使用说明：</h3>
+            <ul>
+                <li>👆 <strong>单指移动</strong>：移动光标位置（不绘制）</li>
+                <li>🤏 <strong>食指和拇指捏合</strong>：开始绘制直线</li>
+                <li>🖐️ <strong>手指分开</strong>：停止绘制</li>
+                <li>🎨 使用下方控件选择颜色和画笔大小</li>
+                <li>🧹 点击"清除画布"重新开始</li>
+            </ul>
+        </div>
+        <div class="status">
+            <p id="statusText">请点击"开始摄像头"按钮启动应用</p>
+        </div>
+    </div>
+
+    <!-- 引入MediaPipe Hand Pose -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
